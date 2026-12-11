@@ -56,6 +56,9 @@ export const awards = [
 
 export type GroupId = "bodywork" | "facials" | "energy" | "heat" | "celebrate";
 
+/** The week in one line, for the compact visit block. Keep in step with `hours`. */
+export const hoursSummary = "Tue, Thu, Fri 6–9 PM · Sat 2–5 PM · Sun 11 AM–5 PM · by appointment";
+
 export const groups: { id: GroupId; label: string; title: string; intro: string }[] = [
   {
     id: "bodywork",

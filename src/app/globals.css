@@ -70,11 +70,16 @@ body {
   }
 
   .section {
-    padding-block: 84px;
+    padding-block: 64px;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 72px;
+    }
   }
   @media (min-width: 1024px) {
     .section {
-      padding-block: 124px;
+      padding-block: 88px;
     }
   }
   .section-tight {
@@ -736,6 +741,21 @@ body {
   .panel-list {
     border-top: 1px solid var(--color-line);
   }
+  .see-all {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--color-line);
+    border-radius: 99px;
+    padding-inline: 18px;
+    color: var(--color-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .see-all:hover {
+    border-color: var(--color-ink);
+  }
   .treat-row {
     display: grid;
     gap: 14px;
@@ -1179,16 +1199,42 @@ body {
     text-transform: uppercase;
   }
   .map {
-    aspect-ratio: 16 / 10;
+    height: 180px;
     overflow: hidden;
     border: 1px solid var(--color-line);
     border-radius: 18px;
     background: var(--color-blush);
   }
+  @media (min-width: 1024px) {
+    .map {
+      height: 220px;
+    }
+  }
   .map iframe {
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  /* Swipe rows on small screens: one card in view, the next one peeking */
+  @media (max-width: 1023px) {
+    .swipe {
+      display: flex;
+      overflow-x: auto;
+      margin-inline: -20px;
+      padding: 4px 20px 12px;
+      scroll-padding-inline: 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .swipe::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe > * {
+      flex: 0 0 min(84%, 420px);
+      scroll-snap-align: start;
+    }
   }
 
   /* Form */
@@ -1409,6 +1455,74 @@ body {
   }
   .ritual-step-light {
     color: #fff;
+  }
+  .ritual-group + .ritual-group {
+    margin-top: 20px;
+  }
+  @media (max-width: 1023px) {
+    .ritual-group + .ritual-group {
+      margin-top: 0;
+      border-top: 1px solid var(--color-line);
+    }
+    .ritual-group {
+      padding-block: 4px 12px;
+    }
+  }
+  .ritual-acc {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-ink);
+    text-align: left;
+  }
+  .ritual-acc-pick {
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--color-rose);
+    color: #fff;
+    padding: 3px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ritual-result:focus {
+    outline: none;
+  }
+
+  /* Live result bar for the ritual builder on small screens */
+  .tool-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(46 18 41 / 0.97);
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom)) 16px;
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+  }
+  .tool-bar.is-on {
+    transform: none;
+  }
+  .tool-bar-sum {
+    min-width: 0;
+    flex: 1 1 auto;
+    text-align: left;
+  }
+  html[data-tool-bar] .mobile-cta {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-bar {
+      transition: none;
+    }
   }
   .ritual-legend {
     color: var(--color-mute);
